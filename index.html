@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dana El Sayegh</title>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --rose:#c07a62; --rose-lt:#e8c5b2; --blush:#f9ede6;
+  --warm:#f5ede4; --ink:#1e1410; --muted:#6b5246;
+  --soft:#b39182; --cream:#fdfaf7; --white:#ffffff;
+  --border:rgba(192,122,98,.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;font-weight:400;cursor:none;overflow-x:hidden;}
+
+/*  CURSOR   */
+#cur{position:fixed;width:9px;height:9px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .2s;}
+#cur-o{position:fixed;width:34px;height:34px;border:1px solid var(--rose);border-radius:50%;pointer-events:none;z-index:9998;transition:width .3s,height .3s;}
+#cur-o.big{width:56px;height:56px;}
+
+/*   NAV   */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:26px 64px;background:rgba(253,250,247,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Gilda Display',serif;font-size:1.1rem;letter-spacing:.04em;color:var(--ink);text-decoration:none;}
+.nav-r{display:flex;align-items:center;gap:40px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#7a6055;text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--rose);}
+.nav-cta{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:10px 22px;border-radius:100px;background:var(--rose);color:#fff;text-decoration:none;cursor:none;transition:opacity .2s;}
+.nav-cta:hover{opacity:.85;}
+
+/*   HERO  */
+#hero{
+min-height:100vh;
+padding:160px 64px 100px;
+display:grid;
+grid-template-columns:1fr 380px;
+gap:80px;
+align-items:center;
+
+background:
+linear-gradient(#f7f2ee, #f7f2ee),
+linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+background-size:100%,40px 40px,40px 40px;
+}
+
+/* about photo */
+.about-photo-wrap{position:relative;display:flex;justify-content:center;align-items:flex-start;}
+.about-photo-blob{width:100%;max-width:260px;position:relative;}
+.about-photo-blob::before{content:"";position:absolute;inset:-20px;border-radius:60% 40% 55% 45% / 45% 55% 45% 55%;background:rgba(232,197,178,0.3);z-index:-1;filter:blur(22px);}
+.about-photo-blob img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 24px 56px rgba(192,122,98,0.22),0 8px 20px rgba(30,20,16,0.1);transition:transform .4s ease;}
+.about-photo-blob img:hover{transform:translateY(-5px) scale(1.01);}
+.hero-words{display:flex;flex-direction:column;gap:0;}
+.hw-line{display:flex;align-items:center;gap:20px;overflow:hidden;}
+.hw-word{font-family:'Gilda Display',serif;font-size:clamp(4rem,8vw,8.5rem);line-height:1.0;letter-spacing:-.02em;color:var(--ink);opacity:0;transform:translateY(60px);animation:rise 1s cubic-bezier(.22,.68,0,1) forwards;}
+.hw-word.rose{color:var(--rose);font-style:italic;}
+.hw-pill{display:inline-flex;align-items:center;gap:6px;background:var(--blush);color:var(--rose);font-family:'Jost',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:100px;opacity:0;animation:rise 1s cubic-bezier(.22,.68,0,1) forwards;}
+.hw-emoji{font-size:2.5rem;opacity:0;animation:rise 1s cubic-bezier(.22,.68,0,1) forwards;}
+.d1{animation-delay:.1s;} .d2{animation-delay:.22s;} .d3{animation-delay:.34s;}
+.d4{animation-delay:.46s;} .d5{animation-delay:.58s;} .d6{animation-delay:.7s;} .d7{animation-delay:.82s;}
+
+.hero-sub{font-size:1.05rem;line-height:1.85;color:#6b5246;max-width:360px;margin-top:36px;opacity:0;animation:rise 1s .9s cubic-bezier(.22,.68,0,1) forwards;}
+.hero-btns{display:flex;gap:14px;margin-top:32px;opacity:0;animation:rise 1s 1.05s cubic-bezier(.22,.68,0,1) forwards;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:100px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:transform .25s,box-shadow .25s,opacity .25s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-fill{background:var(--ink);color:#fff;}
+.btn-fill:hover{box-shadow:0 8px 28px rgba(30,20,16,.25);}
+.btn-ghost{background:transparent;color:var(--rose);border:1.5px solid var(--rose-lt);}
+.btn-ghost:hover{border-color:var(--rose);}
+
+/* hero right card */
+.hero-card{background:var(--white);border-radius:28px;padding:36px 32px;box-shadow:0 4px 40px rgba(192,122,98,.1);border:1px solid var(--border);opacity:0;animation:rise 1s .6s cubic-bezier(.22,.68,0,1) forwards;}
+.hc-label{font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:20px;}
+.hc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.hc-stat{background:var(--warm);border-radius:16px;padding:18px 16px;text-align:center;}
+.hc-num{font-family:'Gilda Display',serif;font-size:2rem;color:var(--rose);line-height:1;}
+.hc-num sup{font-size:.9rem;}
+.hc-lbl{font-size:.62rem;font-weight:500;color:#7a6055;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+.avail{display:flex;align-items:center;gap:10px;background:#f0faf5;border-radius:12px;padding:13px 16px;}
+.adot{width:8px;height:8px;background:#4caf7d;border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+.atxt{font-size:.8rem;font-weight:500;color:#2d6a4f;}
+
+
+/*  MARQUEE  */
+.mq{background:var(--rose);padding:13px 0;overflow:hidden;}
+.mq-track{display:flex;gap:56px;width:max-content;animation:scroll 22s linear infinite;}
+.mq-item{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:28px;}
+.mq-item span{opacity:.45;}
+
+/*  SECTION SHELL */
+.section{padding:110px 64px;}
+.section.warm{background:var(--warm);}
+.section.white{background:var(--white);}
+.section.cream{background:var(--cream);}
+
+.eyebrow{font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--rose);}
+.sec-title{font-family:'Gilda Display',serif;font-size:clamp(2.4rem,3.8vw,3.8rem);line-height:1.12;color:var(--ink);}
+.sec-title em{font-style:italic;color:var(--rose);}
+
+/*  ABOUT  */
+.about-grid{display:grid;grid-template-columns:260px 1fr 1fr;gap:56px;align-items:start;margin-top:64px;}
+.about-text{font-size:1rem;line-height:1.95;color:#5a4035;}
+.about-text + .about-text{margin-top:18px;}
+.about-right{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:22px;overflow:hidden;background:var(--white);}
+.ab-card{padding:20px 24px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid var(--border);transition:background .25s;}
+.ab-card:last-child{border-bottom:none;} .ab-card:hover{background:var(--blush);}
+.ab-icon{font-size:1.2rem;flex-shrink:0;margin-top:3px;}
+.ab-title{font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.ab-sub{font-size:.78rem;color:#6b5246;line-height:1.65;}
+
+/*  SKILLS  */
+.skills-intro{max-width:520px;}
+.skills-intro p{font-size:.96rem;line-height:1.9;color:#6b5246;margin-top:14px;}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;}
+.sk-card{background:var(--white);border-radius:22px;padding:28px 26px;border:1px solid var(--border);transition:transform .3s,box-shadow .3s;}
+.sk-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(192,122,98,.13);}
+.sk-card.dark{background:var(--ink);border-color:transparent;}
+.sk-card.blush{background:var(--blush);border-color:transparent;}
+.sk-card.wide{grid-column:span 2;}
+.sk-e{font-size:1.6rem;margin-bottom:14px;display:block;}
+.sk-name{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:10px;}
+.sk-card.dark .sk-name{color:var(--cream);}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{font-size:.62rem;font-weight:600;letter-spacing:.08em;padding:5px 12px;border-radius:100px;text-transform:uppercase;background:var(--blush);color:var(--rose);}
+.sk-card.dark .chip{background:rgba(255,255,255,.07);color:var(--rose-lt);}
+.sk-card.blush .chip{background:rgba(192,122,98,.15);color:var(--rose);}
+
+/*  PROJECTS  */
+.projects-list{display:flex;flex-direction:column;gap:0;margin-top:60px;}
+.proj-row{display:grid;grid-template-columns:80px 1fr auto;gap:36px;align-items:start;padding:40px 0;border-bottom:1px solid var(--border);transition:background .3s;}
+.proj-row:first-child{border-top:1px solid var(--border);}
+.proj-row:hover .proj-num{color:var(--rose);}
+.proj-num{font-family:'Gilda Display',serif;font-size:2.8rem;color:var(--border);line-height:1;transition:color .3s;padding-top:4px;}
+.proj-body{}
+.proj-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.proj-tag{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:100px;background:var(--blush);color:var(--rose);}
+.proj-em{font-size:1.2rem;}
+.proj-title{font-family:'Gilda Display',serif;font-size:1.6rem;color:var(--ink);margin-bottom:12px;line-height:1.25;}
+.proj-desc{font-size:.88rem;line-height:1.85;color:#6b5246;max-width:600px;margin-bottom:18px;}
+.proj-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.proj-arrow{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rose-lt);color:var(--rose);font-size:1.1rem;text-decoration:none;flex-shrink:0;transition:background .25s,border-color .25s,transform .25s;cursor:none;margin-top:6px;}
+.proj-arrow:hover{background:var(--rose);border-color:var(--rose);color:#fff;transform:rotate(45deg);}
+
+/*    EXPERIENCE    */
+.exp-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;margin-top:60px;}
+.tl{display:flex;flex-direction:column;}
+.tl-item{padding:28px 0;border-bottom:1px solid var(--border);display:flex;gap:20px;}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;padding-top:6px;}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--rose-lt);flex-shrink:0;transition:background .3s;}
+.tl-item:hover .tl-dot{background:var(--rose);}
+.tl-line{flex:1;width:1px;background:var(--border);margin-top:8px;}
+.tl-content{}
+.tl-date{font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:7px;}
+.tl-role{font-size:.98rem;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.tl-where{font-size:.8rem;color:var(--rose);margin-bottom:10px;font-weight:500;}
+.tl-desc{font-size:.84rem;line-height:1.85;color:#6b5246;}
+.exp-right{}
+.certs-label{font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.certs-label::before{content:'';display:block;width:16px;height:1px;background:var(--rose);}
+.cert-container{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--white);margin-bottom:8px;}
+.cert-item{padding:16px 22px;border-bottom:1px solid var(--border);transition:background .25s;}
+.cert-item:last-child{border-bottom:none;}
+.cert-item:hover{background:var(--blush);}
+.cert-list{display:flex;flex-direction:column;}
+.cert-view-link{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);text-decoration:none;border-bottom:1px solid var(--rose-lt);padding-bottom:2px;transition:border-color .2s;}
+.cert-view-link:hover{border-color:var(--rose);}
+.cert-by{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:5px;}
+.cert-name{font-size:.86rem;font-weight:500;color:var(--ink);}
+
+/*    SIGN-OFF / CONTACT    */
+#contact{padding:110px 64px 80px;background:var(--warm);text-align:center;}
+.signoff-top{font-size:.96rem;color:#6b5246;line-height:1.9;margin-bottom:60px;}
+.signoff-heading{font-family:'Gilda Display',serif;font-size:clamp(3rem,7vw,7rem);line-height:1;color:var(--ink);margin-bottom:16px;}
+.signoff-heading em{font-style:italic;color:var(--rose);}
+.signoff-sig{font-family:'Dancing Script',cursive;font-size:clamp(3.5rem,6vw,6rem);color:var(--rose);line-height:1;margin:32px 0;}
+.signoff-tagline{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:#7a6055;margin-bottom:56px;}
+.contact-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.c-card{display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px 30px;border-radius:20px;background:var(--white);border:1px solid var(--border);text-decoration:none;cursor:none;min-width:160px;transition:transform .3s,box-shadow .3s;}
+.c-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(192,122,98,.15);}
+.c-icon{font-size:1.5rem;}
+.c-lbl{font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7a6055;}
+.c-val{font-size:.84rem;font-weight:500;color:var(--ink);}
+
+/*    FOOTER    */
+footer{background:var(--warm);padding:28px 64px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.f-copy{font-size:.68rem;color:#7a6055;letter-spacing:.06em;}
+.f-copy b{color:var(--rose);font-weight:600;}
+.f-tagline{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);}
+
+/*    ANIMATIONS    */
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,125,.35);}50%{box-shadow:0 0 0 5px rgba(76,175,125,0);}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .85s ease,transform .85s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;} .reveal-d2{transition-delay:.2s;} .reveal-d3{transition-delay:.3s;}
+
+/*    MOBILE    */
+@media(max-width:860px){
+  nav{padding:18px 24px;} .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;padding:130px 24px 70px;} .about-photo-wrap{display:none;}
+  .section{padding:80px 24px;}
+  .about-grid,.exp-grid{grid-template-columns:1fr;gap:48px;}
+  .skills-layout{grid-template-columns:1fr;}
+  .sk-card.wide{grid-column:span 1;}
+  .proj-row{grid-template-columns:60px 1fr auto;gap:20px;}
+  #contact{padding:80px 24px 60px;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:24px;}
+  .contact-row{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur" style="position:fixed;left:-20px;top:-20px;"></div>
+<div id="cur-o" style="position:fixed;left:-20px;top:-20px;"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">Dana El Sayegh</a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Say hello ✦</a>
+  </div>
+</nav>
+
+<!--    HERO    -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-words">
+      <div class="hw-line"><span class="hw-pill d1">✦ Open to roles</span></div>
+      <div class="hw-line" style="margin-top:14px;"><span class="hw-word d2">Hi, I'm</span></div>
+      <div class="hw-line"><span class="hw-word rose d3">Dana.</span></div>
+    </div>
+    <p class="hero-sub">CS graduate · 4.0 GPA · Beirut — building intelligent things at the intersection of AI, data &amp; full-stack development.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-fill">See my work →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-label">At a glance ✨</div>
+      <div class="hc-stats">
+        <div class="hc-stat"><div class="hc-num">4.0</div><div class="hc-lbl">GPA · AUST</div></div>
+        <div class="hc-stat"><div class="hc-num">20<sup>th</sup></div><div class="hc-lbl">Lebanon · Bac</div></div>
+        <div class="hc-stat"><div class="hc-num">3<sup>rd</sup></div><div class="hc-lbl">Huawei ICT</div></div>
+        <div class="hc-stat"><div class="hc-num">6+</div><div class="hc-lbl">Projects</div></div>
+      </div>
+      <div class="avail"><div class="adot"></div><div class="atxt">Available · Beirut, Lebanon</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <span class="mq-item">Python <span>✦</span></span><span class="mq-item">Machine Learning <span>✦</span></span><span class="mq-item">ASP.NET Core <span>✦</span></span><span class="mq-item">Data Science <span>✦</span></span><span class="mq-item">Azure Cloud <span>✦</span></span><span class="mq-item">NLP <span>✦</span></span><span class="mq-item">Computer Vision <span>✦</span></span><span class="mq-item">SQL <span>✦</span></span><span class="mq-item">scikit-learn <span>✦</span></span><span class="mq-item">Prompt Engineering <span>✦</span></span>
+    <span class="mq-item">Python <span>✦</span></span><span class="mq-item">Machine Learning <span>✦</span></span><span class="mq-item">ASP.NET Core <span>✦</span></span><span class="mq-item">Data Science <span>✦</span></span><span class="mq-item">Azure Cloud <span>✦</span></span><span class="mq-item">NLP <span>✦</span></span><span class="mq-item">Computer Vision <span>✦</span></span><span class="mq-item">SQL <span>✦</span></span><span class="mq-item">scikit-learn <span>✦</span></span><span class="mq-item">Prompt Engineering <span>✦</span></span>
+  </div>
+</div>
+
+<!--    ABOUT    -->
+<section class="section white" id="about">
+  <div class="reveal">
+    <div class="eyebrow">About me</div>
+    <h2 class="sec-title">A developer who builds<br/><em>with intention</em> ✨</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo-blob">
+        <img src="port-pic.png" alt="Dana El Sayegh"/>
+      </div>
+    </div>
+    <div class="reveal reveal-d1">
+      <p class="about-text">I'm a Computer Science graduate from the American University of Science and Technology, Beirut — with a 4.0 GPA and a deep love for AI, machine learning, and building things that actually work in the real world.</p>
+      <p class="about-text" style="margin-top:18px;">From training clustering models to shipping full-stack web apps, I bring the same care and curiosity to every layer of a project. I'm also a teacher at heart — I've tutored Java, taught game dev to high schoolers, and led university lab sessions.</p>
+      <p class="about-text" style="margin-top:18px;">Multilingual in Arabic, English and French. Based in Beirut, open to remote opportunities worldwide.</p>
+    </div>
+    <div class="about-right reveal reveal-d2">
+      <div class="ab-card"><div class="ab-icon">🎓</div><div><div class="ab-title">BSc Computer Science · 4.0 GPA</div><div class="ab-sub">American University of Science &amp; Technology, Beirut · 2022 – 2026</div></div></div>
+      <div class="ab-card"><div class="ab-icon">🤖</div><div><div class="ab-title">AI &amp; Data Science Focus</div><div class="ab-sub">ML, NLP, computer vision, neural networks — with real end-to-end project experience.</div></div></div>
+      <div class="ab-card"><div class="ab-icon">🏆</div><div><div class="ab-title">Huawei ICT Competition · 3rd Prize</div><div class="ab-sub">Lebanon national finalist. Also ranked 20th in Lebanon in the Lebanese Baccalaureate.</div></div></div>
+      <div class="ab-card"><div class="ab-icon">🎤</div><div><div class="ab-title">LIRA Pitch Program</div><div class="ab-sub">Presented a project to industry experts at a Business Modeling &amp; Commercialization event.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!--    SKILLS    -->
+<section class="section cream" id="skills">
+  <div class="skills-intro reveal">
+    <div class="eyebrow">Expertise</div>
+    <h2 class="sec-title">What I work<br/><em>with</em></h2>
+    <p>A mix of AI/ML, full-stack development, cloud, and data science — picked up through coursework, projects, and real internship experience.</p>
+  </div>
+  <div class="skills-layout reveal reveal-d1">
+
+    <div class="sk-card blush">
+      <span class="sk-e">🤖</span>
+      <div class="sk-name">AI &amp; Machine Learning</div>
+      <div class="chips"><span class="chip">scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">KMeans</span><span class="chip">Decision Trees</span><span class="chip">Neural Nets</span></div>
+    </div>
+
+    <div class="sk-card blush">
+      <span class="sk-e">🐍</span>
+      <div class="sk-name">Data Science</div>
+      <div class="chips"><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Jupyter</span><span class="chip">Google Colab</span></div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-e">⚡</span>
+      <div class="sk-name">Full-Stack Development</div>
+      <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">PHP</span><span class="chip">Java</span><span class="chip">C#</span></div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-e">☁️</span>
+      <div class="sk-name">Cloud &amp; Databases</div>
+      <div class="chips"><span class="chip">Microsoft Azure</span><span class="chip">SQL Server</span><span class="chip">SSMS</span><span class="chip">Azure SQL</span><span class="chip">IaaS · PaaS</span></div>
+    </div>
+
+    <div class="sk-card wide blush">
+      <span class="sk-e">🧠</span>
+      <div class="sk-name">NLP · Prompt Engineering · Computer Vision</div>
+      <div class="chips"><span class="chip">Multi-Agent Systems</span><span class="chip">Ollama</span><span class="chip">Phi-3 Mini</span><span class="chip">Botpress</span><span class="chip">LLMs</span><span class="chip">Roboflow</span><span class="chip">Object Segmentation</span><span class="chip">Python</span><span class="chip">C++</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!--    PROJECTS    -->
+<section class="section white" id="projects">
+  <div class="reveal">
+    <div class="eyebrow">Selected Work</div>
+    <h2 class="sec-title">Projects that<br/><em>think</em> 🧪</h2>
+  </div>
+  <div class="projects-list reveal reveal-d1">
+
+    <div class="proj-row">
+      <div class="proj-num">01</div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-em">🥬</span><span class="proj-tag">AI · Web App</span></div>
+        <h3 class="proj-title">FreshTrack — Grocery Manager with AI Chatbot</h3>
+        <p class="proj-desc">A full web application to manage groceries, monitor expiration dates, and reduce food waste. The integrated AI chatbot suggests recipes based on items about to expire. Features a clean dashboard, smart alerts, and RESTful API integration.</p>
+        <div class="proj-chips"><span class="chip">ASP.NET</span><span class="chip">RESTful API</span><span class="chip">AI Chatbot</span><span class="chip">SQL</span><span class="chip">JavaScript</span></div>
+      </div>
+      <a href="https://github.com/Dannaas04/grocery-tracker-app" target="_blank" class="proj-arrow">↗</a>
+    </div>
+
+    <div class="proj-row">
+      <div class="proj-num">02</div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-em">🕵️</span><span class="proj-tag">NLP · Multi-Agent</span></div>
+        <h3 class="proj-title">AI Business Misalignment Detector</h3>
+        <p class="proj-desc">A 5-agent system — Business, Communications, ICT, Security and Coordinator — that reads documents and detects misalignments between departments. Runs entirely locally using Ollama and Phi-3 Mini.</p>
+        <div class="proj-chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Phi-3 Mini</span><span class="chip">Prompt Engineering</span><span class="chip">NLP</span></div>
+      </div>
+      <a href="https://github.com/Dannaas04/ai-business-misalignment-detector" target="_blank" class="proj-arrow">↗</a>
+    </div>
+
+    <div class="proj-row">
+      <div class="proj-num">03</div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-em">📊</span><span class="proj-tag">Data Science · ML</span></div>
+        <h3 class="proj-title">Superstore Customer Segmentation</h3>
+        <p class="proj-desc">End-to-end ML pipeline: data cleaning, EDA, RFM feature engineering, and KMeans clustering with automated k selection via silhouette scoring. Customers profiled into labeled A/B/C segments for business-ready insights.</p>
+        <div class="proj-chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">Seaborn</span><span class="chip">KMeans</span></div>
+      </div>
+      <a href="https://github.com/Dannaas04/superstore-eda-customer-segmentation" target="_blank" class="proj-arrow">↗</a>
+    </div>
+
+  </div>
+  <div style="margin-top:40px;" class="reveal">
+    <a href="https://github.com/Dannaas04" target="_blank" class="btn btn-ghost">See all on GitHub →</a>
+  </div>
+</section>
+
+<!--    EXPERIENCE    -->
+<section class="section cream" id="experience">
+  <div class="reveal">
+    <div class="eyebrow">Background</div>
+    <h2 class="sec-title">Where I've<br/><em>been</em> 🗺️</h2>
+  </div>
+  <div class="exp-grid">
+    <div class="tl reveal reveal-d1">
+      <div class="tl-item">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-date">Jun – Jul 2025</div><div class="tl-role">Software &amp; Systems Engineering Intern</div><div class="tl-where">Foxminds Solutions LLC</div><div class="tl-desc">Built a full-stack web app to digitize client visit documentation. Designed and managed the SQL Server relational database. Gained hands-on networking and system admin experience.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-date">Feb – May 2025</div><div class="tl-role">Database &amp; Networking Lab Assistant</div><div class="tl-where">AUST</div><div class="tl-desc">Supported lab experiments, equipment setup, and provided academic assistance to students and faculty. Helped organize workshops and events.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-date">Feb – Mar 2025</div><div class="tl-role">Roblox Game Dev Instructor</div><div class="tl-where">AUST · High School Outreach</div><div class="tl-desc">Taught game creation, scripting, and design principles using Roblox and LUA. Developed and delivered all sessions from scratch.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-content"><div class="tl-date">Oct – Nov 2024</div><div class="tl-role">Private Java Tutor</div><div class="tl-where">Freelance</div><div class="tl-desc">Personalized Java tutoring with a focus on OOP concepts and accessible technical communication.</div></div>
+      </div>
+    </div>
+
+    <div class="exp-right reveal reveal-d2">
+
+      <!-- Education -->
+      <div class="certs-label">Education</div>
+      <div class="cert-container" style="margin-bottom:32px;">
+        <div class="cert-item" style="padding:18px 22px;border-bottom:1px solid var(--border);">
+          <div class="cert-by">2022 – 2026 · AUST, Beirut</div>
+          <div class="cert-name" style="font-size:.92rem;font-weight:600;margin-top:2px;">BSc Computer Science · GPA 4.0</div>
+          <div style="font-size:.78rem;color:#6b5246;margin-top:6px;line-height:1.65;">Focus on AI, ML, Data Science, Networking &amp; Systems Design</div>
+        </div>
+        <div class="cert-item" style="padding:18px 22px;">
+          <div class="cert-by">2019 – 2022 · Aindara Official Secondary School</div>
+          <div class="cert-name" style="font-size:.92rem;font-weight:600;margin-top:2px;">Lebanese Baccalaureate — General Sciences</div>
+          <div style="font-size:.78rem;color:#6b5246;margin-top:6px;">Ranked 20th in Lebanon 🏆</div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="certs-label">Certifications</div>
+      <div class="cert-container">
+        <div class="cert-list">
+          <div class="cert-item"><div class="cert-by">IBM</div><div class="cert-name">Artificial Intelligence Fundamentals</div></div>
+          <div class="cert-item"><div class="cert-by">Cisco</div><div class="cert-name">Introduction to Data Science</div></div>
+          <div class="cert-item" style="border-bottom:none;"><div class="cert-by">Microsoft · Certiport</div><div class="cert-name">Python Certification — Exam 98-381</div></div>
+        </div>
+      </div>
+      <a href="https://www.linkedin.com/in/dana-sayegh/details/certifications/" target="_blank" class="cert-view-link" style="margin-top:14px;display:inline-flex;">View all on LinkedIn ↗</a>
+
+    </div>
+  </div>
+</section>
+
+<!--    SIGN-OFF / CONTACT    -->
+<section id="contact">
+  <div class="reveal" style="text-align:center;">
+    <p class="signoff-top">Open to junior developer, AI/ML, and data science roles.<br/>Based in Beirut · happy to work remotely 🌍</p>
+    <div class="eyebrow" style="justify-content:center;">Let's connect</div>
+    <h2 class="signoff-heading">Thanks for<br/><em>dropping by!</em></h2>
+    <div class="signoff-sig">— Dana</div>
+    <p class="signoff-tagline">✦ Build smart · Stay curious · Keep learning ✦</p>
+    <div class="contact-row">
+     <a href="mailto:danasayegh49@gmail.com" class="c-card">
+    <div class="c-icon">✉️</div>
+    <div class="c-lbl">Email</div>
+    <div class="c-val">danasayegh49@gmail.com</div>
+    </a>
+      <a href="https://github.com/Dannaas04" target="_blank" class="c-card"><div class="c-icon">💻</div><div class="c-lbl">GitHub</div><div class="c-val">Dannaas04</div></a>
+      <a href="https://www.linkedin.com/in/dana-sayegh" target="_blank" class="c-card"><div class="c-icon">💼</div><div class="c-lbl">LinkedIn</div><div class="c-val">dana-sayegh</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-copy">© 2026 <b>Dana El Sayegh</b> · Built by hand with care.</div>
+  <div class="f-tagline">✦ Beirut, Lebanon</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// CURSOR
+const cur=document.getElementById('cur'),co=document.getElementById('cur-o');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  cur.style.left=(mx-4.5)+'px';cur.style.top=(my-4.5)+'px';
+  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  co.style.left=(rx-17)+'px';co.style.top=(ry-17)+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.ab-card,.sk-card,.proj-row,.cert-item,.c-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>co.classList.add('big'));
+  el.addEventListener('mouseleave',()=>co.classList.remove('big'));
+});
+// REVEAL
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
